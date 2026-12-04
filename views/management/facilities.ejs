@@ -1,0 +1,37 @@
+<%- include('_head') %>
+<p class="eyebrow">Admin · Website content</p>
+<h1>Facilities &amp; services</h1>
+<p class="muted">Only <strong>active</strong> facilities appear on the guest homepage. The seeded list is demo content — edit, deactivate or delete entries and add the hotel's real facilities.</p>
+<div class="panel" style="margin-bottom:20px">
+  <h3>Add a facility</h3>
+  <form action="/management/facilities" method="post">
+    <div class="form-grid">
+      <div class="field"><label for="nname">Name</label><input id="nname" name="name" required></div>
+      <div class="field"><label for="nsort">Sort order</label><input id="nsort" type="number" name="sort_order" value="0"></div>
+      <div class="field full"><label for="ndesc">Short description</label><input id="ndesc" name="description"></div>
+      <div class="field full"><label for="nimg">Photo URL</label><input id="nimg" type="url" name="image_url"></div>
+    </div>
+    <button class="btn small" type="submit" style="margin-top:10px">Add facility</button>
+  </form>
+</div>
+<% facilities.forEach(function(f){ %>
+<div class="panel" style="margin-bottom:14px">
+  <form action="/management/facilities/<%= f.id %>/update" method="post">
+    <div class="form-grid">
+      <div class="field"><label>Name</label><input name="name" value="<%= f.name %>" required></div>
+      <div class="field"><label>Shown on website?</label>
+        <select name="is_active"><option value="1" <%= f.is_active ? 'selected' : '' %>>Active</option><option value="0" <%= f.is_active ? '' : 'selected' %>>Hidden</option></select></div>
+      <div class="field full"><label>Description</label><input name="description" value="<%= f.description || '' %>"></div>
+      <div class="field"><label>Photo URL</label><input name="image_url" value="<%= f.image_url || '' %>"></div>
+      <div class="field"><label>Sort order</label><input type="number" name="sort_order" value="<%= f.sort_order %>"></div>
+    </div>
+    <div class="row-actions" style="margin-top:10px">
+      <button class="btn small" type="submit">Save</button>
+    </div>
+  </form>
+  <form action="/management/facilities/<%= f.id %>/delete" method="post" onsubmit="return confirm('Delete this facility entry?')" style="margin-top:8px">
+    <button class="btn small danger" type="submit">Delete entry</button>
+  </form>
+</div>
+<% }) %>
+<%- include('_foot') %>

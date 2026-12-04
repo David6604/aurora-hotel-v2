@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<div class="container">
+  <section class="section">
+    <p class="eyebrow">Your stays</p>
+    <h1>My bookings</h1>
+    <% if (typeof bookings !== 'undefined' && bookings.length === 0) { %>
+      <div class="notice info">You have no bookings yet. <a href="/rooms">Browse rooms</a> to make your first one.</div>
+    <% } %>
+    <div class="grid">
+      <% bookings.forEach(function(b){ %>
+      <article class="card">
+        <div class="photo"><img src="<%= b.image_url %>" alt="<%= b.room_name %>"></div>
+        <div class="card-body">
+          <h3><%= b.room_name %></h3>
+          <p class="muted small">Booking #<%= b.id %> · <%= b.adults %> adult(s)<% if (b.children) { %>, <%= b.children %> child(ren)<% } %></p>
+          <div class="summary-row"><span>Check-in</span><span><%= b.check_in %></span></div>
+          <div class="summary-row"><span>Check-out</span><span><%= b.check_out %></span></div>
+          <div class="summary-row"><span>Total (incl. tax)</span><span><%= fmt(b.total_price) %></span></div>
+          <div class="summary-row"><span>Paid at hotel</span><span><%= fmt(b.money.net) %><% if (b.money.due > 0) { %> · <%= fmt(b.money.due) %> due<% } %></span></div>
+          <span class="tag <%= b.status === 'cancelled' ? 'red' : '' %>"><%= b.status.replace('_','-') %></span>
+          <% if (['pending','confirmed'].includes(b.status)) { %>
+          <form action="/my-bookings/<%= b.id %>/cancel" method="post" onsubmit="return confirm('Cancel this booking?')">
+            <input type="hidden" name="reason" value="Cancelled by guest online">
+            <button class="btn ghost small" type="submit">Cancel booking</button>
+          </form>
+          <% } %>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+<div class="container">
+  <section class="section">
+    <p class="eyebrow">Stay</p>
+    <h1>Rooms</h1>
+    <p class="muted">Only available rooms are shown for your dates and party size. Browsing is free — you log in only when you book.</p>
+
+    <div class="search-card" style="margin-top:16px">
+      <form action="/rooms" method="get">
+        <div class="field"><label for="check_in">Check-in</label><input type="date" id="check_in" name="check_in" min="<%= today %>" value="<%= query.check_in || '' %>"></div>
+        <div class="field"><label for="check_out">Check-out</label><input type="date" id="check_out" name="check_out" min="<%= today %>" value="<%= query.check_out || '' %>"></div>
+        <div class="field"><label for="adults">Adults</label>
+          <select id="adults" name="adults"><% [1,2,3,4].forEach(function(n){ %><option value="<%= n %>" <%= String(query.adults || 2) === String(n) ? 'selected' : '' %>><%= n %></option><% }) %></select></div>
+        <div class="field"><label for="children">Children</label>
+          <select id="children" name="children"><% [0,1,2,3].forEach(function(n){ %><option value="<%= n %>" <%= String(query.children || 0) === String(n) ? 'selected' : '' %>><%= n %></option><% }) %></select></div>
+        <button class="btn" type="submit">Filter rooms</button>
+      </form>
+    </div>
+
+    <% if (query.welcome) { %><div class="notice ok">Welcome — your email is verified and you're logged in. Happy booking!</div><% } %>
+    <% if (query.registered) { %><div class="notice ok">Account created — welcome!</div><% } %>
+
+    <% if (!rooms.length) { %>
+      <div class="notice info">No rooms are available for those dates and party size. Try different dates, or <a href="/rooms">clear the filter</a>.</div>
+    <% } %>
+
+    <div class="grid">
+      <% rooms.forEach(function(room){ %>
+      <article class="card">
+        <div class="photo"><img src="<%= room.image_url %>" alt="<%= room.name %>"></div>
+        <div class="card-body">
+          <h3><%= room.name %></h3>
+          <p class="muted small"><%= room.description %></p>
+          <span class="tag">Sleeps <%= room.max_adults %> adults · <%= room.max_children %> children</span>
+          <div class="spacer"></div>
+          <div class="price"><%= fmt(room.price) %> <small>/ night + tax</small></div>
+          <a class="btn" href="/rooms/<%= room.id %>/book<% if (query.check_in) { %>?check_in=<%= query.check_in %>&amp;check_out=<%= query.check_out %>&amp;adults=<%= query.adults || 1 %>&amp;children=<%= query.children || 0 %><% } %>">Book this room</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

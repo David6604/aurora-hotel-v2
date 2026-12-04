@@ -1,0 +1,25 @@
+<%- include('_head') %>
+<section style="max-width:680px">
+  <p class="eyebrow">Admin</p>
+  <h1>Hotel settings</h1>
+  <p class="muted">Everything the guest website shows and the booking engine uses comes from here — name, tax, times and policies are never hard-coded.</p>
+  <% if (saved) { %><div class="notice ok">Settings saved.</div><% } %>
+  <div class="panel">
+    <form action="/management/settings" method="post">
+      <div class="form-grid">
+        <div class="field"><label for="hotel_name">Hotel name</label><input id="hotel_name" name="hotel_name" value="<%= settings.hotel_name %>" required></div>
+        <div class="field"><label for="location">Location</label><input id="location" name="location" value="<%= settings.location || '' %>"></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" value="<%= settings.phone || '' %>"></div>
+        <div class="field"><label for="email">Contact email</label><input id="email" type="email" name="email" value="<%= settings.email || '' %>"></div>
+        <div class="field"><label for="currency">Currency (ISO)</label><input id="currency" name="currency" value="<%= settings.currency %>" maxlength="3"></div>
+        <div class="field"><label for="tax_percent">Tax % on rooms</label><input id="tax_percent" type="number" step="0.01" min="0" max="40" name="tax_percent" value="<%= settings.tax_percent %>"></div>
+        <div class="field"><label for="checkin_time">Check-in time</label><input id="checkin_time" type="time" name="checkin_time" value="<%= String(settings.checkin_time).slice(0,5) %>"></div>
+        <div class="field"><label for="checkout_time">Check-out time</label><input id="checkout_time" type="time" name="checkout_time" value="<%= String(settings.checkout_time).slice(0,5) %>"></div>
+        <div class="field"><label for="cancellation_free_hours">Free cancellation (hours before check-in)</label><input id="cancellation_free_hours" type="number" min="0" name="cancellation_free_hours" value="<%= settings.cancellation_free_hours %>"></div>
+        <div class="field full"><label for="cancellation_policy">Cancellation policy (shown to guests)</label><textarea id="cancellation_policy" name="cancellation_policy" rows="3"><%= settings.cancellation_policy || '' %></textarea></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:14px">Save settings</button>
+    </form>
+  </div>
+</section>
+<%- include('_foot') %>

@@ -1,0 +1,26 @@
+<%- include('_head') %>
+<div class="section-head"><div><p class="eyebrow">Inventory</p><h1>Rooms</h1></div><a class="btn" href="/management/rooms/new">+ Add a room</a></div>
+<p class="muted">Rooms are never deleted once they have bookings — archive them instead. Status is separate from bookings: maintenance and out-of-service rooms are never offered to guests.</p>
+<table>
+  <thead><tr><th>Room</th><th>Rate / night</th><th>Adults / Children</th><th>Status</th><th>Archived</th><th></th></tr></thead>
+  <tbody>
+    <% rooms.forEach(function(r){ %>
+    <tr>
+      <td><strong><%= r.name %></strong><br><span class="muted small"><%= (r.description || '').slice(0, 90) %></span></td>
+      <td><%= fmt(r.price) %></td>
+      <td><%= r.max_adults %> / <%= r.max_children %></td>
+      <td><span class="badge <%= r.status === 'available' ? 'good' : (r.status === 'occupied' ? 'warn' : 'bad') %>"><%= r.status.replace('_',' ') %></span></td>
+      <td><%= r.archived_at ? 'Yes' : '—' %></td>
+      <td><div class="row-actions">
+        <a class="btn small ghost" href="/management/rooms/<%= r.id %>/edit">Edit</a>
+        <% if (!r.archived_at) { %>
+        <form class="inline-form" action="/management/rooms/<%= r.id %>/archive" method="post" onsubmit="return confirm('Archive <%= r.name %>? It will no longer be bookable, but its history stays.')"><button class="btn small danger" type="submit">Archive</button></form>
+        <% } else { %>
+        <form class="inline-form" action="/management/rooms/<%= r.id %>/unarchive" method="post"><button class="btn small ghost" type="submit">Unarchive</button></form>
+        <% } %>
+      </div></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('_foot') %>

@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<div class="container">
+  <section class="section" style="max-width:520px">
+    <p class="eyebrow">Guest account</p>
+    <h1>Log in</h1>
+    <% if (typeof error !== 'undefined' && error) { %><div class="notice error"><%= error %></div><% } %>
+    <% if (typeof next !== 'undefined' && next && next.includes('book')) { %><div class="notice info">Log in to finish your booking — your room and dates will be waiting.</div><% } %>
+    <div class="panel">
+      <form action="/login" method="post">
+        <input type="hidden" name="next" value="<%= typeof next !== 'undefined' ? next : '' %>">
+        <div class="form-grid">
+          <div class="field full"><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+          <div class="field full"><label for="password">Password</label><input id="password" type="password" name="password" required autocomplete="current-password"></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:14px">Log in</button>
+      </form>
+      <p class="small muted" style="margin-top:12px"><a href="/forgot">Forgot your password?</a> · New here? <a href="/register">Create an account</a></p>
+      <p class="small muted">Hotel staff? Use the separate <a href="/management/login">management portal</a>.</p>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

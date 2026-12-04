@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+<div class="container">
+  <section class="section">
+    <p class="eyebrow">Booking</p>
+    <h1>Book <%= room.name %></h1>
+    <p class="muted"><a href="/rooms">← Back to rooms</a> · Booking as <strong><%= guest.name %></strong> (<%= guest.email %>)</p>
+
+    <% if (error) { %><div class="notice error"><%= error %></div><% } %>
+
+    <div class="split">
+      <div class="panel">
+        <form action="/rooms/<%= room.id %>/book" method="post">
+          <div class="form-grid">
+            <div class="field"><label for="check_in">Check-in (from <%= String(settings.checkin_time).slice(0,5) %>)</label><input id="check_in" type="date" name="check_in" min="<%= today %>" value="<%= query.check_in || '' %>" required></div>
+            <div class="field"><label for="check_out">Check-out (by <%= String(settings.checkout_time).slice(0,5) %>)</label><input id="check_out" type="date" name="check_out" min="<%= today %>" value="<%= query.check_out || '' %>" required></div>
+            <div class="field"><label for="adults">Adults (max <%= room.max_adults %>)</label>
+              <select id="adults" name="adults"><% for (let n = 1; n <= room.max_adults; n++) { %><option value="<%= n %>" <%= String(query.adults || 1) === String(n) ? 'selected' : '' %>><%= n %></option><% } %></select></div>
+            <div class="field"><label for="children">Children (max <%= room.max_children %>)</label>
+              <select id="children" name="children"><% for (let n = 0; n <= room.max_children; n++) { %><option value="<%= n %>" <%= String(query.children || 0) === String(n) ? 'selected' : '' %>><%= n %></option><% } %></select></div>
+          </div>
+          <p class="small muted" style="margin-top:14px"><%= settings.cancellation_policy || '' %> Pay at the hotel — nothing is charged now.</p>
+          <button class="btn" type="submit">Confirm booking</button>
+        </form>
+      </div>
+
+      <aside class="panel">
+        <img src="<%= room.image_url %>" alt="<%= room.name %>">
+        <h3><%= room.name %></h3>
+        <p class="muted small"><%= room.description %></p>
+        <div class="summary-row"><span>Rate</span><span><%= fmt(room.price) %> / night</span></div>
+        <div class="summary-row"><span>Tax</span><span><%= settings.tax_percent %>%</span></div>
+        <div class="summary-row total"><span>Your total</span><span id="total">—</span></div>
+        <p class="small muted">Total updates as you pick dates: nights × rate + tax.</p>
+      </aside>
+    </div>
+  </section>
+</div>
+<script>
+  const price = <%= room.price %>, taxPct = <%= settings.tax_percent || 0 %>;
+  const ci = document.getElementById('check_in'), co = document.getElementById('check_out'), total = document.getElementById('total');
+  function syncMin() { if (ci.value) { const d = new Date(ci.value + 'T00:00:00'); d.setDate(d.getDate() + 1); co.min = d.toISOString().slice(0,10); if (co.value && co.value <= ci.value) co.value = co.min; } }
+  function update() {
+    syncMin();
+    if (!ci.value || !co.value) { total.textContent = '—'; return; }
+    const nights = Math.round((new Date(co.value) - new Date(ci.value)) / 86400000);
+    if (nights <= 0) { total.textContent = 'Check-out must be after check-in'; return; }
+    const base = nights * price, tax = Math.round(base * taxPct) / 100;
+    total.textContent = '₹' + (base + tax).toLocaleString('en-IN') + ' · ' + nights + (nights === 1 ? ' night' : ' nights') + ' incl. tax';
+  }
+  ci.addEventListener('change', update); co.addEventListener('change', update); update();
+</script>
+<%- include('partials/footer') %>

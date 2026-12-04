@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<div class="container">
+  <div class="confirm">
+    <div class="tick">✓</div>
+    <h1>Booking confirmed</h1>
+    <p>Thank you, <strong><%= booking.guest_name %></strong> — your stay is booked. A confirmation is on its way to <strong><%= booking.guest_email %></strong>.</p>
+    <div style="text-align:left;margin:20px 0">
+      <div class="summary-row"><span>Booking #</span><span><%= booking.id %></span></div>
+      <div class="summary-row"><span>Room</span><span><%= booking.room.name %></span></div>
+      <div class="summary-row"><span>Check-in</span><span><%= booking.check_in %></span></div>
+      <div class="summary-row"><span>Check-out</span><span><%= booking.check_out %></span></div>
+      <div class="summary-row"><span>Guests</span><span><%= booking.guests %></span></div>
+      <div class="summary-row total"><span>Total</span><span><%= fmt(booking.total_price) %> · <%= booking.nights %> night<%= booking.nights === 1 ? '' : 's' %></span></div>
+    </div>
+    <p class="small muted">Free cancellation up to 48 hours before check-in. Check-in from 2pm.</p>
+    <a class="btn" href="/your-hotels">See my bookings</a>
+    <a class="btn ghost" href="/rooms">Book another room</a>
+  </div>
+</div>
+<%- include('partials/footer') %>

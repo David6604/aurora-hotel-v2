@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %></title>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/main.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><%= settings.hotel_name.replace(/ Hotel$/, '') %> <em>Hotel</em><small>GUEST WEBSITE</small></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/rooms">Rooms</a>
+      <% if (guest) { %>
+        <a href="/my-bookings">My bookings</a>
+        <a href="/account"><%= guest.name.split(' ')[0] %>'s account</a>
+        <a href="/logout">Log out</a>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a href="/register">Register</a>
+      <% } %>
+      <a class="cta" href="/rooms">Book now</a>
+    </nav>
+  </div>
+</header>
+<main>

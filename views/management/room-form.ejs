@@ -1,0 +1,26 @@
+<%- include('_head') %>
+<section style="max-width:680px">
+  <p class="eyebrow">Inventory</p>
+  <h1><%= room ? 'Edit ' + room.name : 'Add a room' %></h1>
+  <p class="muted"><a href="/management/rooms">← Back to rooms</a></p>
+  <% if (error) { %><div class="notice error"><%= error %></div><% } %>
+  <div class="panel">
+    <form action="<%= room ? '/management/rooms/' + room.id + '/edit' : '/management/rooms/new' %>" method="post">
+      <div class="form-grid">
+        <div class="field full"><label for="name">Room name</label><input id="name" name="name" required value="<%= room ? room.name : '' %>"></div>
+        <div class="field full"><label for="description">Description</label><textarea id="description" name="description" rows="3"><%= room ? room.description : '' %></textarea></div>
+        <div class="field"><label for="price">Rate per night</label><input id="price" type="number" name="price" min="0" step="1" required value="<%= room ? room.price : '' %>"></div>
+        <div class="field"><label for="status">Status</label>
+          <select id="status" name="status">
+            <% ['available','occupied','maintenance','out_of_service'].forEach(function(s){ %><option value="<%= s %>" <%= room && room.status === s ? 'selected' : '' %>><%= s.replace('_',' ') %></option><% }) %>
+          </select></div>
+        <div class="field"><label for="max_adults">Max adults</label><input id="max_adults" type="number" name="max_adults" min="1" max="10" required value="<%= room ? room.max_adults : 2 %>"></div>
+        <div class="field"><label for="max_children">Max children</label><input id="max_children" type="number" name="max_children" min="0" max="10" required value="<%= room ? room.max_children : 0 %>"></div>
+        <div class="field full"><label for="image_url">Photo URL</label><input id="image_url" type="url" name="image_url" value="<%= room ? (room.image_url || '') : '' %>" oninput="document.getElementById('preview').src = this.value">
+          <% if (room && room.image_url) { %><img id="preview" src="<%= room.image_url %>" alt="" style="margin-top:10px;max-height:160px"><% } else { %><img id="preview" alt="" style="margin-top:10px;max-height:160px"><% } %></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:14px"><%= room ? 'Save changes' : 'Add room' %></button>
+    </form>
+  </div>
+</section>
+<%- include('_foot') %>

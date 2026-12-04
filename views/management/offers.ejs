@@ -1,0 +1,28 @@
+<%- include('_head') %>
+<p class="eyebrow">Marketing</p>
+<h1>Offers</h1>
+<% if (sent) { %><div class="notice ok">Offer campaign generated for <%= sent %> guest(s) — in <strong>demo mode</strong>, messages were logged, not delivered.</div><% } %>
+<div class="panel" style="margin-bottom:20px;max-width:680px">
+  <h3>Create an offer</h3>
+  <form action="/management/offers" method="post">
+    <div class="form-grid">
+      <div class="field full"><label for="title">Title</label><input id="title" name="title" required placeholder="e.g. Monsoon escape — 20% off suites"></div>
+      <div class="field full"><label for="body">Message</label><textarea id="body" name="body" rows="3" required></textarea></div>
+      <div class="field"><label>Channels</label>
+        <label style="text-transform:none;letter-spacing:0;font-size:.95rem"><input type="checkbox" name="channels" value="email" checked> Email</label>
+        <label style="text-transform:none;letter-spacing:0;font-size:.95rem"><input type="checkbox" name="channels" value="whatsapp"> WhatsApp</label></div>
+      <div class="field"><label>Send now?</label>
+        <select name="send_now"><option value="0">Save only</option><option value="1">Save and send to all verified guests (demo)</option></select></div>
+    </div>
+    <button class="btn" type="submit" style="margin-top:12px">Save offer</button>
+  </form>
+</div>
+<table>
+  <thead><tr><th>#</th><th>Title</th><th>Channels</th><th>Active</th><th>Created</th></tr></thead>
+  <tbody>
+    <% offers.forEach(function(o){ %>
+    <tr><td><%= o.id %></td><td><strong><%= o.title %></strong><br><span class="muted small"><%= (o.body || '').slice(0, 100) %></span></td><td><%= o.channels %></td><td><%= o.is_active ? 'Yes' : 'No' %></td><td><%= o.created_at %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('_foot') %>

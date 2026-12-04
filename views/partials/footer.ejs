@@ -1,0 +1,10 @@
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div><strong><%= settings.hotel_name %></strong><br><%= settings.location || '' %> · Check-in <%= String(settings.checkin_time).slice(0,5) %> · Check-out <%= String(settings.checkout_time).slice(0,5) %></div>
+    <div><%= settings.cancellation_policy || '' %></div>
+    <div><%= settings.phone || '' %><br><%= settings.email || '' %></div>
+  </div>
+</footer>
+</body>
+</html>

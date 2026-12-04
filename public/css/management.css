@@ -1,0 +1,26 @@
+/* Management portal — same design language, denser and work-focused. */
+body.mgmt{background:#f3efe4}
+.mgmt-header{background:#234434;color:#fff;position:sticky;top:0;z-index:10}
+.mgmt-header .container{display:flex;align-items:center;gap:18px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.mgmt-header .brand{color:#fff;font-family:var(--serif);font-size:1.2rem;text-decoration:none}
+.mgmt-header .brand em{color:#e8c97a;font-style:normal}
+.mgmt-header nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.mgmt-header nav a{color:#e9e4d2;text-decoration:none;font-size:.86rem;font-weight:600;padding:7px 10px}
+.mgmt-header nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.mgmt-main{padding-top:28px;padding-bottom:20px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0}
+.stat{background:var(--cream);border:1px solid var(--line);padding:16px 18px}
+.stat .num{font-family:var(--serif);font-size:1.9rem;line-height:1.1}
+.stat .lbl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat .sub{font-size:.85rem;color:var(--muted)}
+.growth-up{color:var(--green);font-weight:700}
+.growth-down{color:var(--red);font-weight:700}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:2px 8px;background:#fff}
+.badge.warn{border-color:var(--brass);color:var(--brass-dark)}
+.badge.bad{border-color:var(--red);color:var(--red)}
+.badge.good{border-color:var(--green);color:var(--green)}
+.inline-form{display:inline}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.toolbar form{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+@media (max-width:860px){.stat-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.stat-grid{grid-template-columns:1fr}}

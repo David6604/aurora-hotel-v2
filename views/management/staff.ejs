@@ -1,0 +1,23 @@
+<%- include('_head') %>
+<div class="section-head"><div><p class="eyebrow">Admin</p><h1>Staff accounts</h1></div><a class="btn" href="/management/staff/new">+ Create staff account</a></div>
+<p class="muted">Staff accounts are created only here, by an Admin. Deactivating an account ends its sessions immediately. Roles decide what each person can do — enforced on the server, not just hidden in menus.</p>
+<table>
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Last login</th><th>Update</th></tr></thead>
+  <tbody>
+    <% users.forEach(function(u){ %>
+    <tr>
+      <td><strong><%= u.name %></strong></td><td><%= u.email %></td>
+      <td colspan="3">
+        <form action="/management/staff/<%= u.id %>/update" method="post" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select name="role"><% ['admin','manager','reception'].forEach(function(r){ %><option value="<%= r %>" <%= u.role === r ? 'selected' : '' %>><%= r %></option><% }) %></select>
+          <select name="is_active"><option value="1" <%= u.is_active ? 'selected' : '' %>>Active</option><option value="0" <%= u.is_active ? '' : 'selected' %>>Inactive</option></select>
+          <span class="muted small"><%= u.last_login_at || 'never' %></span>
+          <button class="btn small ghost" type="submit">Save</button>
+        </form>
+      </td>
+      <td><span class="badge"><%= u.role %></span></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('_foot') %>

@@ -1,0 +1,14 @@
+<%- include('_head') %>
+<p class="eyebrow">Admin</p>
+<h1>Audit log</h1>
+<p class="muted">Sensitive management operations, in order. This log is append-only in the application.</p>
+<table>
+  <thead><tr><th>When</th><th>Staff</th><th>Action</th><th>Entity</th><th>Details</th><th>IP</th></tr></thead>
+  <tbody>
+    <% rows.forEach(function(a){ %>
+    <tr><td><%= a.created_at %></td><td><%= a.staff_name || '—' %><% if (a.staff_role) { %> (<%= a.staff_role %>)<% } %></td><td><%= a.action %></td><td><%= a.entity %> <%= a.entity_id || '' %></td><td><%= a.details %></td><td><%= a.ip %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (!rows.length) { %><p class="muted">No audit entries yet.</p><% } %>
+<%- include('_foot') %>

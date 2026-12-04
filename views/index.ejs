@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=80" alt="<%= settings.hotel_name %> in the evening">
+  <div class="container">
+    <p class="eyebrow"><%= settings.location || 'Garden hotel' %></p>
+    <h1>Slow mornings, good sleep.</h1>
+    <p class="lede"><%= settings.hotel_name %> — rooms from <%= fmt(3499) %> a night, breakfast included, free cancellation up to <%= settings.cancellation_free_hours %> hours before check-in.</p>
+    <p class="meta"><span><strong>4.8</strong> guest rating</span><span>Check-in <%= String(settings.checkin_time).slice(0,5) %></span><span>Check-out <%= String(settings.checkout_time).slice(0,5) %></span></p>
+  </div>
+</section>
+
+<div class="container">
+  <div class="search-card">
+    <form action="/rooms" method="get" id="home-search">
+      <div class="field"><label for="check_in">Check-in</label><input type="date" id="check_in" name="check_in" min="<%= today %>"></div>
+      <div class="field"><label for="check_out">Check-out</label><input type="date" id="check_out" name="check_out" min="<%= today %>"></div>
+      <div class="field"><label for="adults">Adults</label>
+        <select id="adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div class="field"><label for="children">Children</label>
+        <select id="children" name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></div>
+      <button class="btn" type="submit">Check availability</button>
+    </form>
+    <p class="nights-note" id="nights-note">Pick your dates — you only need to log in when you book. No payment is taken online; you pay at the hotel.</p>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">Stay</p><h2>Rooms guests love</h2></div><a href="/rooms">See all rooms →</a></div>
+    <div class="grid">
+      <% rooms.forEach(function(room){ %>
+      <article class="card">
+        <div class="photo"><img src="<%= room.image_url %>" alt="<%= room.name %>"></div>
+        <div class="card-body">
+          <h3><%= room.name %></h3>
+          <p class="muted small"><%= room.description %></p>
+          <span class="tag">Sleeps <%= room.max_adults %> adults · <%= room.max_children %> children</span>
+          <div class="spacer"></div>
+          <div class="price"><%= fmt(room.price) %> <small>/ night + tax</small></div>
+          <a class="btn" href="/rooms/<%= room.id %>/book">Book this room</a>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <% if (facilities.length) { %>
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">At the hotel</p><h2>Facilities &amp; services</h2></div></div>
+    <div class="grid">
+      <% facilities.forEach(function(f){ %>
+      <article class="card">
+        <% if (f.image_url) { %><div class="photo"><img src="<%= f.image_url %>" alt="<%= f.name %>"></div><% } %>
+        <div class="card-body">
+          <h3><%= f.name %></h3>
+          <p class="muted small"><%= f.description %></p>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="section">
+    <div class="panel">
+      <h2>Good to know</h2>
+      <p><%= settings.cancellation_policy || '' %></p>
+      <p class="muted small">You pay at the hotel — no online payment is taken. Questions? Call <%= settings.phone || 'the front desk' %> or write to <%= settings.email || 'us' %>.</p>
+    </div>
+  </section>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<div class="container">
+  <section class="section" style="max-width:520px">
+    <p class="eyebrow">Guest account</p>
+    <h1>Verify your email</h1>
+    <p class="muted">We sent a 6-digit code to <strong><%= email %></strong>. It expires in 10 minutes.</p>
+    <div class="notice info">Demo mode: no real email is sent yet. Read your code in the <a href="/demo-inbox?email=<%= encodeURIComponent(email) %>" target="_blank">demo inbox</a> — every demo message is marked DEMO.</div>
+    <% if (error) { %><div class="notice error"><%= error %></div><% } %>
+    <div class="panel">
+      <form action="/verify-email" method="post">
+        <input type="hidden" name="email" value="<%= email %>">
+        <div class="field"><label for="code">Verification code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="6" placeholder="6 digits"></div>
+        <button class="btn" type="submit" style="margin-top:14px">Verify and log in</button>
+      </form>
+      <form action="/verify-email/resend" method="post" style="margin-top:10px">
+        <input type="hidden" name="email" value="<%= email %>">
+        <button class="btn ghost small" type="submit">Send a new code</button>
+      </form>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,70 @@
+<%- include('_head') %>
+<p class="muted"><a href="/management/bookings">← All bookings</a></p>
+<h1>Booking #<%= booking.id %> — <%= booking.room_name %></h1>
+<div class="split">
+  <div class="panel">
+    <h3>Stay</h3>
+    <div class="summary-row"><span>Guest</span><span><%= booking.guest_name %> (<%= booking.guest_email %>)</span></div>
+    <div class="summary-row"><span>Check-in</span><span><%= booking.check_in %><%= booking.checked_in_at ? ' · in at ' + booking.checked_in_at : '' %></span></div>
+    <div class="summary-row"><span>Check-out</span><span><%= booking.check_out %><%= booking.checked_out_at ? ' · out at ' + booking.checked_out_at : '' %></span></div>
+    <div class="summary-row"><span>Party</span><span><%= booking.adults %> adult(s), <%= booking.children %> child(ren)</span></div>
+    <div class="summary-row"><span>Status</span><span><span class="badge"><%= booking.status.replace('_','-') %></span></span></div>
+    <div class="summary-row"><span>Rate snapshot</span><span><%= fmt(booking.room_rate_snapshot) %> / night</span></div>
+    <div class="summary-row"><span>Tax</span><span><%= fmt(booking.tax_amount) %></span></div>
+    <div class="summary-row total"><span>Total</span><span><%= fmt(booking.total_price) %></span></div>
+    <% if (booking.cancellation_reason) { %><p class="small muted">Cancellation: <%= booking.cancellation_reason %> (by <%= booking.cancelled_by %>)</p><% } %>
+
+    <h3 style="margin-top:22px">Actions</h3>
+    <div class="row-actions">
+      <% if (booking.status === 'pending') { %><form class="inline-form" action="/management/bookings/<%= booking.id %>/confirm" method="post"><button class="btn small" type="submit">Confirm</button></form><% } %>
+      <% if (booking.status === 'confirmed') { %>
+        <form class="inline-form" action="/management/bookings/<%= booking.id %>/checkin" method="post"><button class="btn small" type="submit">Check in</button></form>
+        <form class="inline-form" action="/management/bookings/<%= booking.id %>/no-show" method="post"><button class="btn small ghost" type="submit">Mark no-show</button></form>
+      <% } %>
+      <% if (booking.status === 'checked_in') { %><form class="inline-form" action="/management/bookings/<%= booking.id %>/checkout" method="post"><button class="btn small" type="submit">Check out</button></form><% } %>
+    </div>
+    <% if (['pending','confirmed'].includes(booking.status)) { %>
+    <form action="/management/bookings/<%= booking.id %>/cancel" method="post" style="margin-top:14px" onsubmit="return confirm('<%= staff.role === 'reception' ? 'Request cancellation approval?' : 'Cancel this booking?' %>')">
+      <div class="field"><label for="reason">Cancellation reason</label><input id="reason" name="reason" placeholder="Reason"></div>
+      <button class="btn danger small" type="submit" style="margin-top:8px"><%= staff.role === 'reception' ? 'Request cancellation (needs approval)' : 'Cancel booking' %></button>
+    </form>
+    <form action="/management/bookings/<%= booking.id %>/assign-room" method="post" style="margin-top:14px">
+      <div class="field"><label for="room_id">Reassign room (ID)</label><input id="room_id" name="room_id" type="number" min="1" placeholder="New room id"></div>
+      <button class="btn ghost small" type="submit" style="margin-top:8px">Assign room</button>
+    </form>
+    <% } %>
+
+    <% if (requests.length) { %>
+    <h3 style="margin-top:22px">Approval requests</h3>
+    <% requests.forEach(function(r){ %>
+      <div class="summary-row"><span><%= r.request_type %> · <%= r.status %></span><span><%= r.reason %><% if (r.amount) { %> · <%= fmt(r.amount) %><% } %></span></div>
+    <% }) %>
+    <% } %>
+  </div>
+
+  <aside class="panel">
+    <h3>Money (pay at hotel)</h3>
+    <div class="summary-row"><span>Total</span><span><%= fmt(money.total) %></span></div>
+    <div class="summary-row"><span>Collected</span><span><%= fmt(money.collected) %></span></div>
+    <div class="summary-row"><span>Refunded</span><span><%= fmt(money.refunded) %></span></div>
+    <div class="summary-row total"><span>Due</span><span><%= fmt(money.due) %></span></div>
+    <form action="/management/bookings/<%= booking.id %>/collect" method="post" style="margin-top:12px">
+      <div class="field"><label for="amount">Collect amount</label><input id="amount" type="number" name="amount" min="1" step="1" value="<%= money.due > 0 ? Math.round(money.due) : '' %>"></div>
+      <div class="field"><label for="ref">Reference (cash/card note)</label><input id="ref" name="ref" placeholder="e.g. cash, card ••42"></div>
+      <button class="btn small" type="submit" style="margin-top:8px">Record collection</button>
+    </form>
+    <% if (money.net > 0) { %>
+    <form action="/management/bookings/<%= booking.id %>/refund" method="post" style="margin-top:14px">
+      <div class="field"><label for="ramount">Refund amount (max <%= fmt(money.net) %>)</label><input id="ramount" type="number" name="amount" min="1" step="1" max="<%= Math.round(money.net) %>"></div>
+      <div class="field"><label for="rref">Refund reference</label><input id="rref" name="ref"></div>
+      <button class="btn danger small" type="submit" style="margin-top:8px"><%= staff.role === 'reception' ? 'Request refund (needs approval)' : 'Record refund' %></button>
+    </form>
+    <% } %>
+    <h3 style="margin-top:22px">Ledger (append-only)</h3>
+    <% if (!ledger.length) { %><p class="muted small">No money movements yet.</p><% } %>
+    <% ledger.forEach(function(p){ %>
+      <div class="summary-row"><span><%= p.event %> · <%= p.created_at %></span><span><%= fmt(p.amount) %><% if (p.transaction_ref) { %> · <%= p.transaction_ref %><% } %></span></div>
+    <% }) %>
+  </aside>
+</div>
+<%- include('_foot') %>

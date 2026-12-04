@@ -1,0 +1,34 @@
+<%- include('_head') %>
+<p class="eyebrow">Reports</p>
+<h1>Revenue &amp; operations</h1>
+<p class="muted"><strong>Booking value</strong> is what guests booked. <strong>Net collected</strong> is actual money in (collections − refunds, from the ledger). Pending payments never count as revenue.</p>
+
+<h2 style="margin-top:24px">Money collected (net)</h2>
+<div class="stat-grid">
+  <% [['Today', revenue.day], ['This week', revenue.week], ['This month', revenue.month], ['This year', revenue.year]].forEach(function(pair){ const r = pair[1]; %>
+  <div class="stat">
+    <div class="lbl"><%= pair[0] %> · <%= r.from %> → <%= r.to %></div>
+    <div class="num"><%= fmt(r.collected) %></div>
+    <div class="sub">Previous period: <%= fmt(r.previousCollected) %> · <span class="<%= r.growth >= 0 ? 'growth-up' : 'growth-down' %>"><%= r.growth >= 0 ? '+' : '' %><%= r.growth %>%</span><br>Booking value: <%= fmt(r.bookingValue) %></div>
+  </div>
+  <% }) %>
+</div>
+
+<h2>Daily availability — <%= daily.date %></h2>
+<form action="/management/reports" method="get" class="toolbar">
+  <div class="field"><label for="date">Date</label><input type="date" id="date" name="date" value="<%= daily.date %>"></div>
+  <button class="btn small" type="submit">View</button>
+</form>
+<div class="stat-grid">
+  <div class="stat"><div class="lbl">Occupancy</div><div class="num"><%= daily.occupancy %>%</div><div class="sub"><%= daily.bookedRooms %> of <%= daily.totalRooms - daily.unavailable %> sellable rooms</div></div>
+  <div class="stat"><div class="lbl">Free rooms</div><div class="num"><%= daily.freeRooms %></div><div class="sub"><%= daily.unavailable %> in maintenance / out of service</div></div>
+  <div class="stat"><div class="lbl">Check-ins / outs</div><div class="num"><%= daily.checkInsToday %> / <%= daily.checkOutsToday %></div><div class="sub">on <%= daily.date %></div></div>
+  <div class="stat"><div class="lbl">Bookings created</div><div class="num"><%= daily.bookingsCreatedToday %></div><div class="sub">on <%= daily.date %></div></div>
+</div>
+
+<h2>Cancellations &amp; refunds (all time)</h2>
+<div class="stat-grid">
+  <div class="stat"><div class="lbl">Cancelled bookings</div><div class="num"><%= cancellations.cancelled %></div><div class="sub">of <%= cancellations.total %> bookings · <%= cancellations.rate %>% cancellation rate</div></div>
+  <div class="stat"><div class="lbl">Refunds</div><div class="num"><%= cancellations.refundCount %></div><div class="sub">totalling <%= fmt(cancellations.refundAmount) %></div></div>
+</div>
+<%- include('_foot') %>

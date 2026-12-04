@@ -1,0 +1,24 @@
+<%- include('_head') %>
+<p class="eyebrow">Approvals</p>
+<h1>Pending approvals</h1>
+<p class="muted">Cancellations requested by Reception and refund requests land here. Approving a cancellation with money collected automatically creates a refund request.</p>
+<% if (!requests.length) { %><div class="notice ok">Nothing waiting. All clear.</div><% } %>
+<table>
+  <thead><tr><th>#</th><th>Type</th><th>Booking</th><th>Guest</th><th>Reason</th><th>Amount</th><th>Requested by</th><th>Decide</th></tr></thead>
+  <tbody>
+    <% requests.forEach(function(r){ %>
+    <tr>
+      <td><%= r.id %></td><td><span class="badge warn"><%= r.request_type %></span></td>
+      <td><a href="/management/bookings/<%= r.booking_id %>">#<%= r.booking_id %></a> · <%= r.room_name %></td>
+      <td><%= r.guest_name %><br><span class="muted small"><%= r.check_in %> → <%= r.check_out %></span></td>
+      <td><%= r.reason %></td><td><%= r.amount ? fmt(r.amount) : '—' %></td>
+      <td><%= r.requested_by_type %> #<%= r.requested_by_id %></td>
+      <td><div class="row-actions">
+        <form class="inline-form" action="/management/approvals/<%= r.id %>/decide" method="post"><input type="hidden" name="decision" value="approve"><button class="btn small" type="submit">Approve</button></form>
+        <form class="inline-form" action="/management/approvals/<%= r.id %>/decide" method="post"><input type="hidden" name="decision" value="reject"><button class="btn small danger" type="submit">Reject</button></form>
+      </div></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('_foot') %>

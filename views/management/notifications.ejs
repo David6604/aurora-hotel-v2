@@ -1,0 +1,14 @@
+<%- include('_head') %>
+<p class="eyebrow">System</p>
+<h1>Notification log</h1>
+<div class="notice info">Notifications are in <strong>demo mode</strong>. Rows marked <span class="badge warn">demo</span> were generated and logged only — they were <strong>not</strong> delivered. A message counts as delivered only with status <strong>sent</strong> from a real provider.</div>
+<table>
+  <thead><tr><th>#</th><th>When</th><th>Channel</th><th>Recipient</th><th>Template</th><th>Subject</th><th>Status</th></tr></thead>
+  <tbody>
+    <% rows.forEach(function(n){ %>
+    <tr><td><%= n.id %></td><td><%= n.created_at %></td><td><%= n.channel %></td><td><%= n.recipient %></td><td><%= n.template_key %></td><td><%= n.subject %></td><td><span class="badge <%= n.status === 'sent' ? 'good' : (n.status === 'failed' ? 'bad' : 'warn') %>"><%= n.status %></span></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (!rows.length) { %><p class="muted">No notifications yet.</p><% } %>
+<%- include('_foot') %>

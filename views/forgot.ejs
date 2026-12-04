@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<div class="container">
+  <section class="section" style="max-width:520px">
+    <p class="eyebrow">Guest account</p>
+    <h1>Reset your password</h1>
+    <% if (error) { %><div class="notice error"><%= error %></div><% } %>
+    <div class="panel">
+      <% if (!sent) { %>
+      <p class="muted">Enter your account email and we'll send a 6-digit reset code.</p>
+      <form action="/forgot" method="post">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+        <button class="btn" type="submit" style="margin-top:14px">Send reset code</button>
+      </form>
+      <% } else { %>
+      <p class="muted">If an account exists for <strong><%= email %></strong>, a reset code is on its way. Demo mode: read it in the <a href="/demo-inbox?email=<%= encodeURIComponent(email) %>" target="_blank">demo inbox</a>.</p>
+      <form action="/reset-password" method="post">
+        <input type="hidden" name="email" value="<%= email %>">
+        <div class="form-grid">
+          <div class="field full"><label for="code">Reset code</label><input id="code" name="code" inputmode="numeric" required maxlength="6"></div>
+          <div class="field full"><label for="password">New password (8+ characters)</label><input id="password" type="password" name="password" required minlength="8" autocomplete="new-password"></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:14px">Set new password</button>
+      </form>
+      <% } %>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

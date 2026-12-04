@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<div class="container">
+  <section class="section" style="max-width:520px">
+    <p class="eyebrow">Guest account</p>
+    <h1>Create an account</h1>
+    <p class="muted">You only need an account when you book. We'll email you a 6-digit code to verify your address.</p>
+    <% if (error) { %><div class="notice error"><%= error %></div><% } %>
+    <div class="panel">
+      <form action="/register" method="post">
+        <div class="form-grid">
+          <div class="field full"><label for="name">Full name</label><input id="name" name="name" required autocomplete="name"></div>
+          <div class="field full"><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+          <div class="field full"><label for="phone">Phone (for WhatsApp updates, optional)</label><input id="phone" name="phone" autocomplete="tel" placeholder="+91…"></div>
+          <div class="field full"><label for="password">Password (8+ characters)</label><input id="password" type="password" name="password" required autocomplete="new-password" minlength="8"></div>
+        </div>
+        <button class="btn" type="submit" style="margin-top:14px">Create account</button>
+      </form>
+      <p class="small muted" style="margin-top:12px">Already registered? <a href="/login">Log in</a></p>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

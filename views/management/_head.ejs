@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · Management</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/management.css">
+</head>
+<body class="mgmt">
+<header class="mgmt-header">
+  <div class="container">
+    <a class="brand" href="/management"><%= settings.hotel_name %> <em>Management</em></a>
+    <% if (typeof staff !== 'undefined' && staff) { %>
+    <nav>
+      <a href="/management">Dashboard</a>
+      <a href="/management/bookings">Bookings</a>
+      <a href="/management/rooms">Rooms</a>
+      <% if (staff.role !== 'reception') { %>
+      <a href="/management/approvals">Approvals</a>
+      <a href="/management/reports">Reports</a>
+      <a href="/management/offers">Offers</a>
+      <a href="/management/notifications">Notifications</a>
+      <% } %>
+      <% if (staff.role === 'admin') { %>
+      <a href="/management/staff">Staff</a>
+      <a href="/management/facilities">Facilities</a>
+      <a href="/management/settings">Settings</a>
+      <a href="/management/audit">Audit</a>
+      <% } %>
+      <a href="/management/logout">Log out (<%= staff.name.split(' ')[0] %> · <%= staff.role %>)</a>
+    </nav>
+    <% } %>
+  </div>
+</header>
+<main class="container mgmt-main">

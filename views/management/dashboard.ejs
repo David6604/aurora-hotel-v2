@@ -1,0 +1,34 @@
+<%- include('_head') %>
+<p class="eyebrow">Front desk</p>
+<h1><%= settings.hotel_name %> — today</h1>
+<p class="muted">Signed in as <%= staff.name %> (<%= staff.role %>). Availability for <strong><%= daily.date %></strong> — change the date to look ahead.</p>
+<form action="/management" method="get" class="toolbar">
+  <div class="field"><label for="date">Date</label><input type="date" id="date" name="date" value="<%= daily.date %>"></div>
+  <button class="btn small" type="submit">View day</button>
+  <a class="btn ghost small" href="/management/bookings/new">+ Walk-in booking</a>
+  <% if (pendingApprovals > 0) { %><a class="btn small danger" href="/management/approvals"><%= pendingApprovals %> pending approval(s)</a><% } %>
+</form>
+
+<div class="stat-grid">
+  <div class="stat"><div class="lbl">Rooms free</div><div class="num"><%= daily.freeRooms %></div><div class="sub">of <%= daily.totalRooms %> rooms (<%= daily.unavailable %> in maintenance/out of service)</div></div>
+  <div class="stat"><div class="lbl">Occupancy</div><div class="num"><%= daily.occupancy %>%</div><div class="sub"><%= daily.bookedRooms %> rooms booked on <%= daily.date %></div></div>
+  <div class="stat"><div class="lbl">Check-ins / check-outs</div><div class="num"><%= daily.checkInsToday %> / <%= daily.checkOutsToday %></div><div class="sub">on <%= daily.date %> · <%= daily.bookingsCreatedToday %> new booking(s) created today</div></div>
+  <% if (canReports) { %>
+  <div class="stat"><div class="lbl">Collected today (net)</div><div class="num"><%= fmt(revenue.day.collected) %></div><div class="sub">Month: <%= fmt(revenue.month.collected) %> · Year: <%= fmt(revenue.year.collected) %></div></div>
+  <% } else { %>
+  <div class="stat"><div class="lbl">Your role</div><div class="num" style="font-size:1.3rem">Reception</div><div class="sub">Revenue reports are visible to Manager and Admin.</div></div>
+  <% } %>
+</div>
+
+<h2>Arrivals &amp; departures — <%= daily.date %></h2>
+<% if (!todays.length) { %><p class="muted">No arrivals or departures on this date.</p><% } else { %>
+<table>
+  <thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    <% todays.forEach(function(b){ %>
+    <tr><td><%= b.id %></td><td><%= b.guest_name %><br><span class="muted small"><%= b.guest_email %></span></td><td><%= b.room_name %></td><td><%= b.check_in %></td><td><%= b.check_out %></td><td><span class="badge"><%= b.status.replace('_','-') %></span></td><td><a href="/management/bookings/<%= b.id %>">Open</a></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('_foot') %>

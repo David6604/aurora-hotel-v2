@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<div class="container">
+  <section class="section" style="max-width:720px">
+    <p class="eyebrow">Development only</p>
+    <h1>Demo inbox</h1>
+    <div class="notice info">Notifications are in <strong>demo mode</strong>: messages are generated and logged, but <strong>not actually emailed or sent on WhatsApp</strong>. They are shown here so you can test flows (including OTP codes) before a real provider is connected.</div>
+    <form action="/demo-inbox" method="get" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <div class="field" style="flex:1;min-width:240px"><label for="email">Email or phone</label><input id="email" name="email" value="<%= email %>" placeholder="you@example.com"></div>
+      <button class="btn" type="submit">Show messages</button>
+    </form>
+    <% if (email && !messages.length) { %><p class="muted">No demo messages for <%= email %> yet.</p><% } %>
+    <% messages.forEach(function(m){ %>
+    <div class="panel" style="margin-bottom:14px">
+      <p class="small muted" style="margin:0"><%= m.channel.toUpperCase() %> · <strong>DEMO — not delivered</strong> · <%= m.created_at %> · template: <%= m.template_key %></p>
+      <% if (m.subject) { %><h3 style="margin:6px 0"><%= m.subject %></h3><% } %>
+      <p style="white-space:pre-wrap"><%= m.body %></p>
+    </div>
+    <% }) %>
+  </section>
+</div>
+<%- include('partials/footer') %>

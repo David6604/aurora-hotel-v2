@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %></title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/management.css">
+</head>
+<body class="mgmt">
+<main class="container" style="max-width:480px;padding-top:56px">
+  <p class="eyebrow">Staff only</p>
+  <h1 style="font-family:var(--serif)">Staff password reset</h1>
+  <% if (error) { %><div class="notice error"><%= error %></div><% } %>
+  <div class="panel">
+    <% if (!sent) { %>
+    <form action="/management/forgot" method="post">
+      <div class="field"><label for="email">Staff email</label><input id="email" type="email" name="email" required></div>
+      <button class="btn" type="submit" style="margin-top:14px">Send reset code</button>
+    </form>
+    <% } else { %>
+    <p class="muted">If a staff account exists for <strong><%= email %></strong>, a code is on its way. Demo mode: read it in the <a href="/demo-inbox?email=<%= encodeURIComponent(email) %>" target="_blank">demo inbox</a>.</p>
+    <form action="/management/reset-password" method="post">
+      <input type="hidden" name="email" value="<%= email %>">
+      <div class="form-grid">
+        <div class="field full"><label for="code">Reset code</label><input id="code" name="code" required maxlength="6"></div>
+        <div class="field full"><label for="password">New password (8+)</label><input id="password" type="password" name="password" required minlength="8"></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:14px">Set new password</button>
+    </form>
+    <% } %>
+    <p class="small muted" style="margin-top:12px"><a href="/management/login">← Back to login</a></p>
+  </div>
+</main>
+</body>
+</html>

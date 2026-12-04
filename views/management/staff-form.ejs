@@ -1,0 +1,20 @@
+<%- include('_head') %>
+<section style="max-width:560px">
+  <p class="eyebrow">Admin</p>
+  <h1>Create staff account</h1>
+  <p class="muted"><a href="/management/staff">← Back to staff</a> · The new user must change this password at first login.</p>
+  <% if (error) { %><div class="notice error"><%= error %></div><% } %>
+  <div class="panel">
+    <form action="/management/staff/new" method="post">
+      <div class="form-grid">
+        <div class="field full"><label for="name">Full name</label><input id="name" name="name" required></div>
+        <div class="field full"><label for="email">Email</label><input id="email" type="email" name="email" required></div>
+        <div class="field"><label for="role">Role</label>
+          <select id="role" name="role"><option value="reception">Reception</option><option value="manager">Manager</option><option value="admin">Admin</option></select></div>
+        <div class="field"><label for="password">Temporary password (8+)</label><input id="password" type="password" name="password" required minlength="8"></div>
+      </div>
+      <button class="btn" type="submit" style="margin-top:14px">Create account</button>
+    </form>
+  </div>
+</section>
+<%- include('_foot') %>

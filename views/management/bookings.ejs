@@ -1,0 +1,22 @@
+<%- include('_head') %>
+<div class="section-head"><div><p class="eyebrow">Operations</p><h1>Bookings</h1></div><a class="btn" href="/management/bookings/new">+ Walk-in booking</a></div>
+<div class="toolbar">
+  <form action="/management/bookings" method="get">
+    <div class="field"><label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">All</option>
+        <% ['pending','confirmed','checked_in','checked_out','cancelled','no_show'].forEach(function(s){ %><option value="<%= s %>" <%= status === s ? 'selected' : '' %>><%= s.replace('_','-') %></option><% }) %>
+      </select></div>
+    <button class="btn small" type="submit">Filter</button>
+  </form>
+</div>
+<table>
+  <thead><tr><th>#</th><th>Guest</th><th>Room</th><th>Dates</th><th>Party</th><th>Total</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    <% bookings.forEach(function(b){ %>
+    <tr><td><%= b.id %></td><td><%= b.guest_name %><br><span class="muted small"><%= b.guest_email %><%= b.guest_id ? '' : ' · walk-in/legacy' %></span></td><td><%= b.room_name %></td><td><%= b.check_in %> → <%= b.check_out %></td><td><%= b.adults %>A<% if (b.children) { %>/<%= b.children %>C<% } %></td><td><%= fmt(b.total_price) %></td><td><span class="badge"><%= b.status.replace('_','-') %></span></td><td><a href="/management/bookings/<%= b.id %>">Open</a></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+<% if (!bookings.length) { %><p class="muted">No bookings match.</p><% } %>
+<%- include('_foot') %>
